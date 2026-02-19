@@ -12,6 +12,7 @@ if (isset($_POST['btnOut'])) {
     $idbarang = (int) $_POST['idbarang'];
     $penerima = trim($_POST['penerima']);
     $jumlah   = (int) $_POST['jumlah'];
+    $keperluan = trim($_POST['keperluan']);
     $iduser   = $_SESSION['admin_id'];
 
     // =========================
@@ -21,6 +22,7 @@ if (isset($_POST['btnOut'])) {
         empty($idbarang) ||
         empty($jumlah) ||
         empty($penerima) ||
+        empty($keperluan) ||
         $jumlah <= 0
     ) {
         $_SESSION['error'] = 'Input tidak valid';
@@ -55,11 +57,11 @@ if (isset($_POST['btnOut'])) {
         /* =========================
            2. SIMPAN KE tb_keluar
            ========================= */
-        $sqlInsertKeluar = "INSERT INTO tb_keluar (idbarang, iduser, penerima, jumlah)
-            VALUES (?, ?, ?, ?)";
+        $sqlInsertKeluar = "INSERT INTO tb_keluar (idbarang, iduser, penerima, keperluan, jumlah)
+            VALUES (?, ?, ?, ?, ?)";
 
         $stmtInsert = mysqli_prepare($konek, $sqlInsertKeluar);
-        mysqli_stmt_bind_param($stmtInsert, "iisi", $idbarang, $iduser, $penerima, $jumlah);
+        mysqli_stmt_bind_param($stmtInsert, "iissi", $idbarang, $iduser, $penerima, $keperluan, $jumlah);
         mysqli_stmt_execute($stmtInsert);
 
         if (mysqli_stmt_affected_rows($stmtInsert) == 0) {
@@ -93,6 +95,7 @@ if (isset($_POST['btnUpdateOut'])) {
     $idkeluar = (int) $_POST['idkeluar'];
     $idbarang = (int) $_POST['idbarang'];
     $penerima = trim($_POST['penerima']);
+    $keperluan = trim($_POST['keperluan']);
     $jumlah   = (int) $_POST['jumlah'];
 
     //validasi input
@@ -101,6 +104,7 @@ if (isset($_POST['btnUpdateOut'])) {
         empty($idbarang) ||
         empty($penerima) ||
         empty($jumlah) ||
+        empty($keperluan) ||
         $jumlah <= 0
     ) {
         $_SESSION['error'] = 'Input tidak valid';
@@ -239,15 +243,16 @@ if (isset($_POST['btnUpdateOut'])) {
            ========================= */
         $stmtUpdateKeluar = mysqli_prepare($konek, "
             UPDATE tb_keluar
-            SET idbarang = ?, jumlah = ?, penerima = ?
+            SET idbarang = ?, jumlah = ?, penerima = ?, keperluan = ?
             WHERE idkeluar = ?
         ");
         mysqli_stmt_bind_param(
             $stmtUpdateKeluar,
-            "iisi",
+            "iissi",
             $idbarang,
             $jumlah,
             $penerima,
+            $keperluan,
             $idkeluar
         );
         if (!mysqli_stmt_execute($stmtUpdateKeluar)) {

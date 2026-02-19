@@ -130,6 +130,7 @@
                 <th width="15%">Mesin</th>
                 <th width="6%">Rak</th>
                 <th width="15%">Penerima</th>
+                <th width="15%">Keperluan</th>
                 <th width="8%">Jumlah</th>
                 <th width="12%">Tanggal</th>
             </tr>
@@ -137,7 +138,7 @@
         <tbody>
             <?php if (count($dataKeluar) == 0): ?>
                 <tr>
-                    <td colspan="8" class="text-center">Tidak Ada Aktivitas Barang Keluar</td>
+                    <td colspan="9" class="text-center">Tidak Ada Aktivitas Barang Keluar</td>
                 </tr>
             <?php else: ?>
                 <?php foreach ($dataKeluar as $i => $row): ?>
@@ -148,6 +149,7 @@
                         <td><?= $row['mesin'] ?></td>
                         <td class="text-center"><?= $row['norak'] ?></td>
                         <td><?= $row['penerima'] ?></td>
+                        <td><?= $row['keperluan'] ?></td>
                         <td class="text-center"><?= $row['jumlah'] ?></td>
                         <td class="text-center">
                             <?= date('d-m-Y', strtotime($row['tanggal'])) ?>

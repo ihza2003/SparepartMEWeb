@@ -41,6 +41,17 @@
                             required>
                     </div>
 
+                    <!-- Keperluan -->
+                    <div class="form-group">
+                        <label for="keperluan">Keperluan</label>
+                        <textarea name="keperluan" id="keperluan"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Masukkan keperluan barang keluar"
+                            required><?= htmlspecialchars($dataIner['keperluan']); ?></textarea>
+                    </div>
+
+
                     <!-- Jumlah -->
                     <div class="form-group">
                         <label>Jumlah Keluar</label>

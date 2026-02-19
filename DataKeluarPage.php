@@ -78,7 +78,7 @@ require 'database/koneksi.php';
                                                     <i class="fa fa-filter"></i> Filter
                                                 </button>
 
-                                                <a href="DataMasukPage.php"
+                                                <a href="DataKeluarPage.php"
                                                     class="btn btn-secondary">
                                                     Reset
                                                 </a>
@@ -113,9 +113,9 @@ require 'database/koneksi.php';
                                             <th style="text-align: center;">No.</th>
                                             <th style="text-align: center;">Nomor Barang</th>
                                             <th style="text-align: center;">Nama Barang</th>
-                                            <th style="text-align: center;">Mesin</th>
                                             <th style="text-align: center;">Nomor Rak</th>
                                             <th style="text-align: center;">Penerima</th>
+                                            <th style="text-align: center;">Keperluan</th>
                                             <th style="text-align: center;">Jumlah</th>
                                             <th style="text-align: center;">Tanggal</th>
                                             <th style="text-align: center;">Aksi</th>
@@ -132,10 +132,10 @@ require 'database/koneksi.php';
                                             m.tanggal,
                                             m.idbarang,
                                             m.penerima,
+                                            m.keperluan,
                                             m.jumlah,
                                             s.nomorbarang,
                                             s.namabarang,
-                                            s.mesin,
                                             s.norak
                                             FROM tb_keluar m
                                             JOIN tb_stok s ON m.idbarang = s.idbarang
@@ -147,10 +147,10 @@ require 'database/koneksi.php';
                                             m.tanggal,
                                             m.idbarang,
                                             m.penerima,
+                                            m.keperluan,
                                             m.jumlah,
                                             s.nomorbarang,
                                             s.namabarang,
-                                            s.mesin,
                                             s.norak
                                             FROM tb_keluar m
                                             JOIN tb_stok s ON m.idbarang = s.idbarang
@@ -166,9 +166,17 @@ require 'database/koneksi.php';
                                                 <td style="text-align:center;"><?= $no ?></td>
                                                 <td style="text-align:center;"><?= $dataIner['nomorbarang'] ?></td>
                                                 <td><?= $dataIner['namabarang'] ?></td>
-                                                <td><?= $dataIner['mesin'] ?></td>
                                                 <td style="text-align:center;"><?= $dataIner['norak'] ?></td>
                                                 <td style="text-align:center;"><?= $dataIner['penerima'] ?></td>
+                                                <td style="text-align: center;">
+                                                    <?php
+                                                    $keperluan = $dataIner['keperluan'];
+                                                    echo (strlen($keperluan) > 20)
+                                                        ? substr($keperluan, 0, 20) . '...'
+                                                        : $keperluan;
+                                                    ?>
+                                                </td>
+
                                                 <td style="text-align:center;"><?= $dataIner['jumlah'] ?></td>
                                                 <td style="text-align:center;"><?= $dataIner['tanggal'] ?></td>
                                                 <td style="text-align:center;">
@@ -202,7 +210,6 @@ require 'database/koneksi.php';
                 <?php include "components/modalMasukBaru.php"; ?>
                 <?php include "components/modalMasukLama.php"; ?>
                 <?php include "components/modalBarangKeluar.php"; ?>
-                <!-- <?php include "modal.php"; ?> -->
             </main>
             <!-- Add Function Footer -->
             <?php include "components/footer.php"; ?>

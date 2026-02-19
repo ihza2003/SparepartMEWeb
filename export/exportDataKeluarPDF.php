@@ -12,7 +12,7 @@ $endDate   = $_POST['endDate'] ?? null;
 // query data
 if ($firstDate && $endDate) {
     $query = mysqli_query($konek, "
-        SELECT m.tanggal, m.jumlah, s.nomorbarang, s.namabarang, s.mesin, s.norak, m.penerima
+        SELECT m.tanggal, m.jumlah, s.nomorbarang, s.namabarang, s.mesin, s.norak, m.penerima, m.keperluan
         FROM tb_keluar m
         JOIN tb_stok s ON m.idbarang = s.idbarang
         WHERE m.tanggal BETWEEN '$firstDate' AND '$endDate'
@@ -20,7 +20,7 @@ if ($firstDate && $endDate) {
     ");
 } else {
     $query = mysqli_query($konek, "
-        SELECT m.tanggal, m.jumlah, s.nomorbarang, s.namabarang, s.mesin, s.norak, m.penerima
+        SELECT m.tanggal, m.jumlah, s.nomorbarang, s.namabarang, s.mesin, s.norak, m.penerima, m.keperluan
         FROM tb_keluar m
         JOIN tb_stok s ON m.idbarang = s.idbarang
         ORDER BY m.tanggal DESC

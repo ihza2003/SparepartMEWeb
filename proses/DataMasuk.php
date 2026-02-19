@@ -73,6 +73,10 @@ if (isset($_POST['btnInBaru'])) {
     }
 
     // ================= TRANSAKSI =================
+    // Transaction digunakan karena:
+    // - Dalam 1 aksi terdapat BANYAK proses (upload file + insert stok + insert barang masuk)
+    // - Semua proses HARUS berhasil bersama-sama
+    // - Jika salah satu gagal → semua perubahan harus dibatalkan
     mysqli_begin_transaction($konek);
 
     try {
@@ -121,12 +125,16 @@ if (isset($_POST['btnInBaru'])) {
             throw new Exception('Gagal simpan barang masuk');
         }
 
+        // Jika SEMUA proses di atas berhasil
+        // → simpan permanen ke database
         mysqli_commit($konek);
         $_SESSION['success'] = 'Barang baru berhasil disimpan';
         header('Location: ../DataMasukPage.php');
         exit;
     } catch (Exception $e) {
 
+        // Jika TERJADI ERROR DI MANA SAJA
+        // → batalkan SEMUA perubahan database
         mysqli_rollback($konek);
 
         //menghapus data 

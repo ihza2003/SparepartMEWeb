@@ -39,6 +39,17 @@
                             required>
                     </div>
 
+                    <!-- Keperluan -->
+                    <div class="form-group">
+                        <label for="keperluan">Keperluan</label>
+                        <textarea name="keperluan" id="keperluan"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Masukkan keperluan barang keluar"
+                            required></textarea>
+                    </div>
+
+
                     <!-- Jumlah Keluar  -->
                     <div class="form-group">
                         <label for="jumlah">Jumlah Keluar</label>

@@ -114,7 +114,6 @@ require 'database/koneksi.php';
                                             <th style="text-align: center;">No.</th>
                                             <th style="text-align: center;">Nomor Barang</th>
                                             <th style="text-align: center;">Nama Barang</th>
-                                            <th style="text-align: center;">Mesin</th>
                                             <th style="text-align: center;">Nomor Rak</th>
                                             <th style="text-align: center;">Pengirim</th>
                                             <th style="text-align: center;">Jumlah</th>
@@ -136,7 +135,6 @@ require 'database/koneksi.php';
                                                 m.jumlah,
                                                 s.nomorbarang,
                                                 s.namabarang,
-                                                s.mesin,
                                                 s.norak
                                                 FROM tb_masuk m
                                                 JOIN tb_stok s ON m.idbarang = s.idbarang
@@ -152,7 +150,6 @@ require 'database/koneksi.php';
                                                 u.user AS pengirim,
                                                 s.nomorbarang,
                                                 s.namabarang,
-                                                s.mesin,
                                                 s.norak
                                                 FROM tb_masuk m
                                                 JOIN tb_stok s ON m.idbarang = s.idbarang
@@ -168,7 +165,6 @@ require 'database/koneksi.php';
                                                 <td style="text-align:center;"><?= $no ?></td>
                                                 <td style="text-align:center;"><?= $dataIner['nomorbarang'] ?></td>
                                                 <td><?= $dataIner['namabarang'] ?></td>
-                                                <td><?= $dataIner['mesin'] ?></td>
                                                 <td style="text-align:center;"><?= $dataIner['norak'] ?></td>
                                                 <td style="text-align:center;"><?= $dataIner['pengirim'] ?></td>
                                                 <td style="text-align:center;"><?= $dataIner['jumlah'] ?></td>
@@ -204,7 +200,6 @@ require 'database/koneksi.php';
                 <?php include "components/modalMasukBaru.php"; ?>
                 <?php include "components/modalMasukLama.php"; ?>
                 <?php include "components/modalBarangKeluar.php"; ?>
-                <!-- <?php include "modal.php"; ?> -->
             </main>
             <!-- Add Function Footer -->
             <?php include "components/footer.php"; ?>

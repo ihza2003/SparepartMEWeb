@@ -14,7 +14,7 @@ $endDate   = $_POST['endDate'] ?? null;
 /* ================= QUERY ================= */
 if ($firstDate && $endDate) {
     $query = mysqli_query($konek, "
-        SELECT m.tanggal, m.jumlah, s.nomorbarang, s.namabarang, s.mesin, s.norak, m.penerima
+        SELECT m.tanggal, m.jumlah, s.nomorbarang, s.namabarang, s.mesin, s.norak, m.penerima, m.keperluan
         FROM tb_keluar m
         JOIN tb_stok s ON m.idbarang = s.idbarang
         WHERE m.tanggal BETWEEN '$firstDate' AND '$endDate'
@@ -22,7 +22,7 @@ if ($firstDate && $endDate) {
     ");
 } else {
     $query = mysqli_query($konek, "
-        SELECT m.tanggal, m.jumlah, s.nomorbarang, s.namabarang, s.mesin, s.norak, m.penerima
+        SELECT m.tanggal, m.jumlah, s.nomorbarang, s.namabarang, s.mesin, s.norak, m.penerima, m.keperluan
         FROM tb_keluar m
         JOIN tb_stok s ON m.idbarang = s.idbarang
         ORDER BY m.tanggal DESC
@@ -33,7 +33,7 @@ if ($firstDate && $endDate) {
 ?>
 <table border="1" cellpadding="5" cellspacing="0">
     <tr>
-        <th colspan="8" style="font-size:14px; text-align:center;">
+        <th colspan="9" style="font-size:14px; text-align:center;">
             MAINTENANCE SITE 2<br>
             LAPORAN DATA BARANG KELUAR
         </th>
@@ -41,7 +41,7 @@ if ($firstDate && $endDate) {
 
     <?php if ($firstDate && $endDate): ?>
         <tr>
-            <td colspan="8" style="text-align:center;">
+            <td colspan="9" style="text-align:center;">
                 Periode: <?= date('d-m-Y', strtotime($firstDate)) ?>
                 s/d
                 <?= date('d-m-Y', strtotime($endDate)) ?>
@@ -56,6 +56,7 @@ if ($firstDate && $endDate) {
         <th>Mesin</th>
         <th>Rak</th>
         <th>Penerima</th>
+        <th>Keperluan</th>
         <th>Jumlah</th>
         <th>Tanggal</th>
     </tr>
@@ -78,6 +79,7 @@ if ($firstDate && $endDate) {
                 <td><?= $row['mesin'] ?></td>
                 <td align="center"><?= $row['norak'] ?></td>
                 <td><?= $row['penerima'] ?></td>
+                <td><?= $row['keperluan'] ?></td>
                 <td align="center"><?= $row['jumlah'] ?></td>
                 <td align="center"><?= date('d-m-Y', strtotime($row['tanggal'])) ?></td>
             </tr>
