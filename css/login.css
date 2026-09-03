@@ -25,6 +25,23 @@
 }
 
 /* FORM */
+.form-card {
+    background: url('../img/bg-form.png') no-repeat center center !important;
+    background-size: cover !important;
+    height: 100%;
+    position: relative;
+}
+
+.login-card > .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.login-card > .row > [class*="col-"] {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
 .form-control {
     height: 48px !important;
     border-radius: 12px !important;

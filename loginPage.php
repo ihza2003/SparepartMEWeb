@@ -27,7 +27,7 @@ require 'layouts/headerPage.php';
 
                         <!-- FORM -->
                         <div class="col-lg-6">
-                            <div class="card-body p-5 h-100">
+                            <div class="card-body form-card p-5 h-100">
 
                                 <h2 class="fw-bold mb-2 jdl-login">Selamat Datang!</h2>
                                 <p class="text-muted mb-4">
