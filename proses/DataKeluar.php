@@ -26,7 +26,7 @@ if (isset($_POST['btnOut'])) {
         $jumlah <= 0
     ) {
         $_SESSION['error'] = 'Input tidak valid';
-        header('Location: ../DataKeluarPage.php');
+        header('Location: ../barang-keluar');
         exit;
     }
 
@@ -74,7 +74,7 @@ if (isset($_POST['btnOut'])) {
         mysqli_commit($konek);
 
         $_SESSION['success'] = 'Barang Keluar berhasil disimpan';
-        header('Location: ../DataKeluarPage.php');
+        header('Location: ../barang-keluar');
         exit;
     } catch (Exception $e) {
 
@@ -84,7 +84,7 @@ if (isset($_POST['btnOut'])) {
         mysqli_rollback($konek);
 
         $_SESSION['error'] = $e->getMessage();
-        header('Location: ../DataKeluarPage.php');
+        header('Location: ../barang-keluar');
         exit;
     }
 }
@@ -108,7 +108,7 @@ if (isset($_POST['btnUpdateOut'])) {
         $jumlah <= 0
     ) {
         $_SESSION['error'] = 'Input tidak valid';
-        header('Location: ../DataKeluarPage.php');
+        header('Location: ../barang-keluar');
         exit;
     }
 
@@ -265,14 +265,14 @@ if (isset($_POST['btnUpdateOut'])) {
            ========================= */
         mysqli_commit($konek);
         $_SESSION['success'] = 'Barang Keluar berhasil diupdate';
-        header('Location: ../DataKeluarPage.php');
+        header('Location: ../barang-keluar');
         exit;
     } catch (Exception $e) {
 
         //rollback jika gagal
         mysqli_rollback($konek);
         $_SESSION['error'] = $e->getMessage();
-        header('Location: ../DataKeluarPage.php');
+        header('Location: ../barang-keluar');
         exit;
     }
 }
@@ -284,7 +284,7 @@ if (isset($_POST['btnHapusOut'])) {
     // kode untuk menghapus data keluar
     if (empty($idkeluar)) {
         $_SESSION['error'] = 'Input tidak valid';
-        header('Location: ../DataKeluarPage.php');
+        header('Location: ../barang-keluar');
         exit;
     }
 
@@ -371,7 +371,7 @@ if (isset($_POST['btnHapusOut'])) {
         mysqli_commit($konek);
 
         $_SESSION['success'] = 'Barang Keluar berhasil dihapus';
-        header('Location: ../DataKeluarPage.php');
+        header('Location: ../barang-keluar');
         exit;
     } catch (Exception $e) {
 
@@ -379,7 +379,7 @@ if (isset($_POST['btnHapusOut'])) {
         mysqli_rollback($konek);
 
         $_SESSION['error'] = $e->getMessage();
-        header('Location: ../DataKeluarPage.php');
+        header('Location: ../barang-keluar');
         exit;
     }
 }

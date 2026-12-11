@@ -78,7 +78,7 @@ require 'database/koneksi.php';
                                                     <i class="fa fa-filter"></i> Filter
                                                 </button>
 
-                                                <a href="DataKeluarPage.php"
+                                                <a href="barang-keluar"
                                                     class="btn btn-secondary">
                                                     Reset
                                                 </a>

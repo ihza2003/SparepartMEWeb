@@ -25,7 +25,7 @@
                                     <a class="nav-link" href="barang-masuk">
                                         <div class="sb-nav-link-icon"><i class='bxr bx-database'></i></div>Barang Masuk
                                     </a>
-                                    <a class="nav-link" href="DataKeluarPage.php">
+                                    <a class="nav-link" href="barang-keluar">
                                         <div class="sb-nav-link-icon"><i class='bxr bx-database'></i></div>Barang Keluar
                                     </a>
                                 </nav>
