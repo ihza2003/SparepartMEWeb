@@ -26,7 +26,7 @@ if (isset($_POST['btnOut'])) {
         count($idbarang) != count($jumlah)
     ) {
         $_SESSION['error'] = 'Input tidak valid';
-        header('Location: ../inputKeluarPublic.php');
+        header('Location: ../ambil-sparepart');
         exit;
     }
 
@@ -89,14 +89,14 @@ if (isset($_POST['btnOut'])) {
         mysqli_commit($konek);
 
         $_SESSION['success'] = 'Barang keluar berhasil disimpan';
-        header('Location: ../inputKeluarPublic.php');
+        header('Location: ../ambil-sparepart');
         exit;
 
     } catch (Exception $e) {
         mysqli_rollback($konek);
 
         $_SESSION['error'] = $e->getMessage();
-        header('Location: ../inputKeluarPublic.php');
+        header('Location: ../ambil-sparepart');
         exit;
     }
 }

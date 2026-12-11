@@ -26,3 +26,6 @@ RewriteRule ^barang-masuk$ DataMasukPage.php [L,QSA]
 
 # URL rapi untuk halaman data barang keluar.
 RewriteRule ^barang-keluar$ DataKeluarPage.php [L,QSA]
+
+# URL rapi untuk form pengambilan sparepart publik.
+RewriteRule ^ambil-sparepart$ inputKeluarPublic.php [L,QSA]
