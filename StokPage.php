@@ -55,7 +55,7 @@ $merah  = mysqli_fetch_assoc($qMerah)['total'];
                                     </div>
 
                                     <div class="mt-2 pt-1 border-top">
-                                        <a href="StokPage.php?filter=aman" class="text-decoration-none text-success small fw-bold">
+                                        <a href="stok-barang?filter=aman" class="text-decoration-none text-success small fw-bold">
                                             Lihat Detail →
                                         </a>
 
@@ -88,7 +88,7 @@ $merah  = mysqli_fetch_assoc($qMerah)['total'];
                                     </div>
 
                                     <div class="mt-2 pt-1 border-top">
-                                        <a href="StokPage.php?filter=menipis" class="text-decoration-none small fw-bold" style="color: #ffab00;">
+                                        <a href="stok-barang?filter=menipis" class="text-decoration-none small fw-bold" style="color: #ffab00;">
                                             Lihat Detail →
                                         </a>
 
@@ -121,7 +121,7 @@ $merah  = mysqli_fetch_assoc($qMerah)['total'];
                                     </div>
 
                                     <div class="mt-2 pt-1 border-top">
-                                        <a href="StokPage.php?filter=habis" class="text-decoration-none text-danger small fw-bold">
+                                        <a href="stok-barang?filter=habis" class="text-decoration-none text-danger small fw-bold">
                                             Lihat Detail →
                                         </a>
 
@@ -202,7 +202,7 @@ $merah  = mysqli_fetch_assoc($qMerah)['total'];
                                                 <span>
                                                     Menampilkan Kategori Data: <strong><?= $titleFilter ?></strong>
                                                 </span>
-                                                <a href="StokPage.php" class="btn btn-sm btn-secondary rounded-2">
+                                                <a href="stok-barang" class="btn btn-sm btn-secondary rounded-2">
                                                     Reset Filter
                                                 </a>
                                             </div>

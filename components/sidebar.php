@@ -19,7 +19,7 @@
                             </a>
                             <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-parent="#sidenavAccordion">
                                 <nav class="sb-sidenav-menu-nested nav">
-                                    <a class="nav-link" href="stokPage.php">
+                                    <a class="nav-link" href="stok-barang">
                                         <div class="sb-nav-link-icon"><i class='bxr bx-database'></i></div>Stok Barang
                                     </a>
                                     <a class="nav-link" href="DataMasukPage.php">

@@ -17,3 +17,6 @@ RewriteRule ^login/?$ loginPage.php [L,QSA]
 
 # URL rapi untuk halaman data akses.
 RewriteRule ^data-akses$ index.php [L,QSA]
+
+# URL rapi untuk halaman stok barang.
+RewriteRule ^stok-barang$ StokPage.php [L,QSA]

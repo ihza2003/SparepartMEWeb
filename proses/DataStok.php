@@ -21,7 +21,7 @@ if (isset($_POST['btnUpdateStok'])) {
         empty($norak)
     ) {
         $_SESSION['error'] = 'Data tidak boleh ada yang kosong!';
-        header('Location: ../StokPage.php');
+        header('Location: ../stok-barang');
         exit();
     }
 
@@ -45,13 +45,13 @@ if (isset($_POST['btnUpdateStok'])) {
 
         if (!in_array($ext, $allowed)) {
             $_SESSION['error'] = 'Format gambar harus JPG / JPEG / PNG';
-            header('Location: ../StokPage.php');
+            header('Location: ../stok-barang');
             exit;
         }
 
         if ($size > $maxSize) {
             $_SESSION['error'] = 'Ukuran gambar maksimal 2MB';
-            header('Location: ../StokPage.php');
+            header('Location: ../stok-barang');
             exit;
         }
 
@@ -62,7 +62,7 @@ if (isset($_POST['btnUpdateStok'])) {
         // upload gambar baru
         if (!move_uploaded_file($tmp, $pathBaru)) {
             $_SESSION['error'] = 'Gagal upload gambar baru';
-            header('Location: ../StokPage.php');
+            header('Location: ../stok-barang');
             exit;
         }
 
@@ -89,6 +89,6 @@ if (isset($_POST['btnUpdateStok'])) {
         $_SESSION['error'] = 'Data barang gagal diupdate!';
     }
 
-    header('Location: ../StokPage.php');
+    header('Location: ../stok-barang');
     exit;
 }
