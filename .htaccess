@@ -1,7 +1,11 @@
 Options -MultiViews
 
+# Gunakan dokumen lokal agar respons tetap berstatus error.
+ErrorDocument 403 /sparepartmeweb/404.php
+ErrorDocument 404 /sparepartmeweb/404.php
+
 # Lindungi konfigurasi environment, termasuk file cadangannya.
-<FilesMatch "^\.env(?:\..*)?$">
+<FilesMatch "(?i)^\.env(?:\..*)?$">
     Require all denied
 </FilesMatch>
 

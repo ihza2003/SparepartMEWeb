@@ -1,0 +1,156 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: #f8f9fa;
+    color: #343a40;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.error-header {
+    padding: 12px 28px;
+    background: #343a40;
+}
+
+.error-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.error-brand img {
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.error-main {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding: 64px 28px;
+}
+
+.error-content {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: center;
+    gap: 64px;
+}
+
+.error-illustration {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.error-code {
+    margin: 0 0 12px;
+    color: #296bae;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+h1 {
+    margin: 0 0 14px;
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.error-description {
+    max-width: 440px;
+    margin: 0;
+    color: #6c757d;
+}
+
+.error-actions {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid #dee2e6;
+}
+
+.error-button {
+    display: inline-block;
+    max-width: 100%;
+    padding: 11px 20px;
+    border: 1px solid #296bae;
+    border-radius: 4px;
+    background: #296bae;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.error-button:hover {
+    background: #1f568c;
+    border-color: #1f568c;
+}
+
+a:focus-visible {
+    outline: 3px solid #e0a800;
+    outline-offset: 4px;
+}
+
+.error-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 18px 28px;
+    border-top: 1px solid #dee2e6;
+    color: #6c757d;
+    font-size: 13px;
+}
+
+@media (max-width: 680px) {
+    .error-header {
+        padding: 14px 20px;
+    }
+
+    .error-brand {
+        gap: 10px;
+        font-size: 18px;
+    }
+
+    .error-main {
+        padding: 36px 24px;
+    }
+
+    .error-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        max-width: 440px;
+    }
+
+    .error-illustration {
+        width: 160px;
+        margin: 0 auto;
+    }
+
+    .error-code {
+        font-size: 56px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .error-footer {
+        padding: 16px 24px;
+    }
+}
