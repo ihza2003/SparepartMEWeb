@@ -5,7 +5,7 @@
                             <!-- Menu Tabel-->
                             <!-- Core Menu Data Akses-->
                             <div class="sb-sidenav-menu-heading">Dashboard</div>
-                            <a class="nav-link" href="index.php">
+                            <a class="nav-link" href="data-akses">
                                 <div class="sb-nav-link-icon"><i class='bxr bx-dashboard'></i> </div>
                                 Data Akses
                             </a>

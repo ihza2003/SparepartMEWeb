@@ -31,7 +31,7 @@ if (isset($_POST['login'])) {
             $_SESSION['admin_id']     = $admin['iduser'];
             $_SESSION['username']     = $admin['user'];
 
-            header('Location: ../index.php');
+            header('Location: ../data-akses');
             exit;
         } else {
             $_SESSION['error'] = "Username / Password salah !!";

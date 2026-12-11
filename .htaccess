@@ -14,3 +14,6 @@ RewriteRule ^ - [L]
 
 # URL rapi untuk halaman login.
 RewriteRule ^login/?$ loginPage.php [L,QSA]
+
+# URL rapi untuk halaman data akses.
+RewriteRule ^data-akses$ index.php [L,QSA]

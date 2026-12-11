@@ -2,7 +2,7 @@
 session_start();
 
 if (isset($_SESSION['status_login'])) {
-    header('Location: index.php');
+    header('Location: data-akses');
     exit;
 }
 $page_css = 'css/login.css';
