@@ -22,14 +22,14 @@ if (isset($_POST['btnInBaru'])) {
         $jumlah <= 0
     ) {
         $_SESSION['error'] = 'Data tidak boleh kosong';
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     }
 
     // ================= VALIDASI GAMBAR (WAJIB) =================
     if (!isset($_FILES['gambar']) || $_FILES['gambar']['error'] !== 0) {
         $_SESSION['error'] = 'Gambar barang wajib diupload';
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     }
 
@@ -43,13 +43,13 @@ if (isset($_POST['btnInBaru'])) {
 
     if (!in_array($ext, $allowed)) {
         $_SESSION['error'] = 'Format gambar harus JPG / JPEG / PNG';
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     }
 
     if ($size > $maxSize) {
         $_SESSION['error'] = 'Ukuran gambar maksimal 2MB';
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     }
 
@@ -68,7 +68,7 @@ if (isset($_POST['btnInBaru'])) {
 
     if (mysqli_stmt_num_rows($stmtCek) > 0) {
         $_SESSION['error'] = 'Nomor barang sudah Digunakan';
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     }
 
@@ -129,7 +129,7 @@ if (isset($_POST['btnInBaru'])) {
         // → simpan permanen ke database
         mysqli_commit($konek);
         $_SESSION['success'] = 'Barang baru berhasil disimpan';
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     } catch (Exception $e) {
 
@@ -143,7 +143,7 @@ if (isset($_POST['btnInBaru'])) {
         }
 
         $_SESSION['error'] = $e->getMessage();
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     }
 }
@@ -170,7 +170,7 @@ if (isset($_POST['btnInLama'])) {
         empty($iduser)
     ) {
         $_SESSION['error'] = 'Input tidak valid';
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     }
 
@@ -272,7 +272,7 @@ if (isset($_POST['btnInLama'])) {
         mysqli_commit($konek);
 
         $_SESSION['success'] = 'Barang lama berhasil ditambahkan';
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     } catch (Exception $e) {
 
@@ -283,7 +283,7 @@ if (isset($_POST['btnInLama'])) {
         mysqli_rollback($konek);
 
         $_SESSION['error'] = $e->getMessage();
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     }
 }
@@ -307,7 +307,7 @@ if (isset($_POST['btnUpdateIn'])) {
         $jumlah <= 0
     ) {
         $_SESSION['error'] = 'Input tidak valid';
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     }
 
@@ -482,14 +482,14 @@ if (isset($_POST['btnUpdateIn'])) {
         mysqli_commit($konek);
 
         $_SESSION['success'] = 'Data Barang Masuk Berhasil Diupdate';
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     } catch (Exception $e) {
 
         mysqli_rollback($konek);
 
         $_SESSION['error'] = $e->getMessage();
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     }
 }
@@ -502,7 +502,7 @@ if (isset($_POST['btnHapusIn'])) {
     // kode untuk menghapus data masuk
     if (empty($idmasuk)) {
         $_SESSION['error'] = 'Input tidak valid';
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     }
 
@@ -599,14 +599,14 @@ if (isset($_POST['btnHapusIn'])) {
         mysqli_commit($konek);
 
         $_SESSION['success'] = 'Data Barang Masuk Berhasil Dihapus';
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     } catch (Exception $e) {
         // rollback transaksi
         mysqli_rollback($konek);
 
         $_SESSION['error'] = $e->getMessage();
-        header('Location: ../DataMasukPage.php');
+        header('Location: ../barang-masuk');
         exit;
     }
 }

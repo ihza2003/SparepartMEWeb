@@ -20,3 +20,6 @@ RewriteRule ^data-akses$ index.php [L,QSA]
 
 # URL rapi untuk halaman stok barang.
 RewriteRule ^stok-barang$ StokPage.php [L,QSA]
+
+# URL rapi untuk halaman data barang masuk.
+RewriteRule ^barang-masuk$ DataMasukPage.php [L,QSA]

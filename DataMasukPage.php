@@ -78,7 +78,7 @@ require 'database/koneksi.php';
                                                     <i class="fa fa-filter"></i> Filter
                                                 </button>
 
-                                                <a href="DataMasukPage.php"
+                                                <a href="barang-masuk"
                                                     class="btn btn-secondary">
                                                     Reset
                                                 </a>
