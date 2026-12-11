@@ -8,7 +8,7 @@ if (isset($_POST['login'])) {
 
     if ($username == '' || $password == '') {
         $_SESSION['error'] = "Username / Password tidak boleh kosong !!"; // simpan di session
-        header('Location: ../loginPage.php');
+        header('Location: ../login');
         exit;
     }
 
@@ -35,12 +35,12 @@ if (isset($_POST['login'])) {
             exit;
         } else {
             $_SESSION['error'] = "Username / Password salah !!";
-            header('Location: ../loginPage.php');
+            header('Location: ../login');
             exit;
         }
     } else {
         $_SESSION['error'] = "Username / Password salah !!";
-        header('Location: ../loginPage.php');
+        header('Location: ../login');
         exit;
     }
 }

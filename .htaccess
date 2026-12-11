@@ -1,0 +1,16 @@
+Options -MultiViews
+
+# Lindungi konfigurasi environment, termasuk file cadangannya.
+<FilesMatch "^\.env(?:\..*)?$">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+# Jangan rewrite file atau folder yang memang ada.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# URL rapi untuk halaman login.
+RewriteRule ^login/?$ loginPage.php [L,QSA]
